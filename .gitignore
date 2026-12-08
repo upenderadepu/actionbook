@@ -70,5 +70,53 @@ output/
 .local/
 handbooks/
 
+# AI Coding Assistants (auto-generated)
+.agents/
+.adal/
+.agent/
+.augment/
+.codebuddy/
+.commandcode/
+.continue/
+.cortex/
+.crush/
+.factory/
+.goose/
+.iflow/
+.junie/
+.kilocode/
+.kiro/
+.kode/
+.mcpjam/
+.mux/
+.neovate/
+.openhands/
+.pi/
+.pochi/
+.qoder/
+.qwen/
+.roo/
+.trae/
+.vibe/
+.windsurf/
+.zencoder/
+**/skills/
+!/skills/
+!packages/openclaw-plugin/skills/
+!packages/openclaw-plugin/skills/**
+skills-lock.json
+
+# Git worktrees
+.worktrees/
+
 # Browser Profile (Sensitive Session Data)
 .browser-profile/
+.alma-snapshots
+*.difypkg
+.coverage
+store-assets/
+
+# Agent prompt files
+.agent-prompt-*.md
+
+.gstack/

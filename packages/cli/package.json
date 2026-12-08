@@ -1,39 +1,41 @@
 {
   "name": "@actionbookdev/cli",
-  "version": "0.3.0",
-  "description": "CLI for Actionbook - Get website action manuals for AI agents",
+  "version": "1.6.0",
   "private": false,
-  "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "description": "Actionbook CLI - Browser automation for AI agents",
   "bin": {
-    "actionbook": "dist/index.js"
+    "actionbook": "./bin/actionbook.js"
   },
   "files": [
-    "dist"
+    "bin",
+    "scripts",
+    "README.md"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "dev": "tsc -p tsconfig.build.json --watch",
-    "test": "vitest run",
-    "lint": "eslint . --ext .ts",
-    "clean": "rimraf dist",
-    "prepublishOnly": "npm run build"
+    "postinstall": "node scripts/postinstall.js",
+    "build": "cargo build",
+    "test": "cargo test",
+    "test:ut": "cargo test --lib",
+    "test:e2e": "RUN_E2E_TESTS=true cargo test --test e2e -- --test-threads=8",
+    "lint": "pnpm lint:fmt && pnpm lint:clippy",
+    "lint:fmt": "cargo fmt -- --check",
+    "lint:clippy": "cargo clippy -- -D warnings",
+    "fmt": "cargo fmt",
+    "clean": "cargo clean",
+    "dev": "cargo watch -w src -w Cargo.toml -x build",
+    "dev:check": "cargo watch -w src -w Cargo.toml -x check",
+    "dev:test": "cargo watch -w src -w tests -w Cargo.toml -x test"
   },
-  "dependencies": {
-    "@actionbookdev/sdk": "workspace:*",
-    "agent-browser": "^0.8.3",
-    "chalk": "^5.3.0",
-    "commander": "^12.1.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20.14.0",
-    "typescript": "^5.6.3",
-    "vitest": "^1.6.0",
-    "rimraf": "^5.0.5"
+  "optionalDependencies": {
+    "@actionbookdev/cli-darwin-arm64": "workspace:*",
+    "@actionbookdev/cli-darwin-x64": "workspace:*",
+    "@actionbookdev/cli-linux-x64-gnu": "workspace:*",
+    "@actionbookdev/cli-linux-arm64-gnu": "workspace:*",
+    "@actionbookdev/cli-win32-x64": "workspace:*",
+    "@actionbookdev/cli-win32-arm64": "workspace:*"
   },
   "engines": {
     "node": ">=18"
@@ -42,9 +44,7 @@
     "actionbook",
     "cli",
     "ai-agent",
-    "browser-automation",
-    "web-scraping",
-    "selectors"
+    "browser-automation"
   ],
   "repository": {
     "type": "git",
@@ -53,5 +53,5 @@
   },
   "homepage": "https://actionbook.dev",
   "author": "Actionbook Team",
-  "license": "Apache-2.0"
+  "license": "MIT"
 }
